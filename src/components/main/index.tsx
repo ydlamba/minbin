@@ -7,7 +7,7 @@ import { Copy, Edit2, Hash } from 'react-feather';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import * as Actions from '../../actions';
-import { State } from '../../constants';
+import { State, TOOL_DESCRIPTIONS } from '../../constants';
 import SideBar from './side-bar';
 
 interface Props {
@@ -115,6 +115,9 @@ class Main extends React.PureComponent<Props, IState> {
             </Clipboard>
           </div>
           <span className="copied">{this.state.copied ? 'Copied!' : ''}</span>
+          {this.props.tool && TOOL_DESCRIPTIONS[this.props.tool] && (
+            <p className="tool-description">{TOOL_DESCRIPTIONS[this.props.tool]}</p>
+          )}
         </div>
         <SideBar />
         <footer>
